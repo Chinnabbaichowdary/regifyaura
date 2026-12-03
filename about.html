@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Regify Aura Advisory | Regulatory Compliance Partner</title>
+<meta name="description" content="Regify Aura Advisory provides regulatory advisory, solutions and services across pharmaceuticals, medical devices and consumer health, with 20+ years of sector experience.">
+
+<!-- ==========================================================================
+     FONTS — 2 FAMILIES / 3 WEIGHTS TOTAL (400, 600, 700)
+     Sora 400+600 -> headings | Manrope 400+700 -> body, navigation, forms
+     On import, delete this <link> and set both families in UiCore Typography.
+     ========================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================================================================
+   1. ROOT VARIABLES — UICORE GLOBAL TOKENS
+   Navy system with gilt accents carried over from the Regify Aura mark.
+   No raw hex appears anywhere outside this block.
+   ========================================================================== */
+:root{
+  /* --- Colour system --- */
+  --uicore-primary-color:   #0E3A5F; /* brand navy — hero, bands, buttons */
+  --uicore-secondary-color: #1B5586; /* lighter azure — hover states */
+  --uicore-accent-color:    #C9A24A; /* gilt — CTAs, highlights, icons */
+  --uicore-headline-color:  #0B2740; /* all headings on light surfaces */
+  --uicore-body-color:      #4A5B6B; /* paragraph text */
+  --uicore-dark-color:      #071F35; /* deepest navy — footer, dark bands */
+  --uicore-light-color:     #F1F4F8; /* cool pale blue — alternating sections */
+  --uicore-white-color:     #FFFFFF; /* pure white sections */
+
+  /* --- Typography families: 2 distinct, mapped across the 4 UiCore slots --- */
+  --uicore-primary-font-family:   'Sora', 'Segoe UI', sans-serif;
+  --uicore-secondary-font-family: 'Sora', 'Segoe UI', sans-serif;
+  --uicore-text-font-family:      'Manrope', Helvetica, Arial, sans-serif;
+  --uicore-accent-font-family:    'Manrope', Helvetica, Arial, sans-serif;
+
+  /* --- Weights: exactly 3 across the whole project --- */
+  --fw-body:400;   /* paragraphs, light headline clauses */
+  --fw-head:600;   /* emphasised headline clauses, card titles, stats */
+  --fw-bold:700;   /* navigation, buttons, form labels */
+
+  /* --- Paragraph sizes: exactly 2 variants sitewide --- */
+  --p-size:1rem;          --p-line:1.7;
+  --p-lead-size:1.1875rem; --p-lead-line:1.65;
+
+  /* --- Spacing, radii, motion --- */
+  --section-y:clamp(4.5rem,8vw,7.5rem);
+  --container:1200px;
+  --gutter:1.25rem;
+  --radius-sm:12px;
+  --radius:20px;
+  --radius-lg:28px;
+  --radius-pill:999px;
+  --transition:all .2s ease;
+
+  /* --- Derived surfaces, all built from the tokens above --- */
+  --rule-soft:color-mix(in srgb,var(--uicore-primary-color) 12%,transparent);
+  --rule-gold:color-mix(in srgb,var(--uicore-accent-color) 42%,transparent);
+  --tint-light:color-mix(in srgb,var(--uicore-primary-color) 5%,var(--uicore-white-color));
+  --tint-dark:color-mix(in srgb,var(--uicore-white-color) 7%,var(--uicore-primary-color));
+  --on-dark-text:color-mix(in srgb,var(--uicore-white-color) 78%,var(--uicore-primary-color));
+  --on-dark-rule:color-mix(in srgb,var(--uicore-white-color) 16%,transparent);
+  --shadow-card:0 2px 6px color-mix(in srgb,var(--uicore-headline-color) 5%,transparent);
+  --shadow-lift:0 18px 44px color-mix(in srgb,var(--uicore-headline-color) 13%,transparent);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET
+   ========================================================================== */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{margin:0;background:var(--uicore-white-color);overflow-x:hidden;}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+button,input,select,textarea{font:inherit;color:inherit;}
+:focus-visible{outline:2px solid var(--uicore-accent-color);outline-offset:3px;}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;}
+  html{scroll-behavior:auto;}
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY DEFINITIONS
+   Headings run at 400 with the emphasised clause in <strong> at 600 — one
+   size, weight and line-height per level at every breakpoint, scaling
+   fluidly with clamp(). Paragraphs use two sizes and nothing else.
+   ========================================================================== */
+body{
+  font-family:var(--uicore-text-font-family);
+  font-weight:var(--fw-body);
+  font-size:var(--p-size);
+  line-height:var(--p-line);
+  color:var(--uicore-body-color);
+}
+h1,h2,h3{
+  font-family:var(--uicore-primary-font-family);
+  font-weight:var(--fw-body);
+  color:var(--uicore-headline-color);
+  letter-spacing:-.02em;
+  margin:0 0 .6em;
+  overflow-wrap:break-word;   /* long terms such as "pharmacovigilance" */
+  hyphens:auto;
+}
+h1{font-size:clamp(2.1rem,5.2vw,3.85rem);line-height:1.08;}
+h2{font-size:clamp(1.95rem,3.6vw,2.7rem);line-height:1.15;}
+h3{font-size:1.1875rem;line-height:1.35;font-weight:var(--fw-head);letter-spacing:-.01em;}
+h1 strong,h2 strong{font-weight:var(--fw-head);color:inherit;}
+p{margin:0 0 1.1em;max-width:64ch;}
+p:last-child{margin-bottom:0;}
+.p--lead{font-size:var(--p-lead-size);line-height:var(--p-lead-line);}
+
+/* ==========================================================================
+   4. LAYOUT UTILITIES
+   ========================================================================== */
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter);}
+.section{padding-block:var(--section-y);}
+.section--white{background:var(--uicore-white-color);}
+.section--light{background:var(--uicore-light-color);}
+.section--dark{background:var(--uicore-dark-color);}
+.section--brand{background:var(--uicore-primary-color);}
+.section--dark h2,.section--dark h3,
+.section--brand h2,.section--brand h3{color:var(--uicore-white-color);}
+.section--dark p,.section--brand p{color:var(--on-dark-text);}
+.section__head{max-width:42rem;margin-bottom:clamp(2.5rem,5vw,3.5rem);}
+.skip-link{position:absolute;left:-9999px;}
+.skip-link:focus{left:var(--gutter);top:.75rem;z-index:99;background:var(--uicore-accent-color);color:var(--uicore-dark-color);padding:.6rem 1rem;border-radius:var(--radius-pill);}
+
+/* ==========================================================================
+   5. COMPONENT STYLES
+   ========================================================================== */
+
+/* --- 5.1 Icons (Lucide — single library sitewide) --- */
+.icon{width:22px;height:22px;flex:none;fill:none;stroke:var(--uicore-accent-color);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.icon--sm{width:17px;height:17px;}
+.icon--lg{width:26px;height:26px;}
+
+/* --- 5.2 Buttons (pill) --- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  font-family:var(--uicore-accent-font-family);font-weight:var(--fw-bold);
+  font-size:.9375rem;line-height:1;
+  padding:1.05rem 1.9rem;border:1px solid transparent;border-radius:var(--radius-pill);
+  cursor:pointer;transition:var(--transition);
+}
+.btn--accent{background:var(--uicore-accent-color);color:var(--uicore-dark-color);}
+.btn--accent:hover{background:var(--uicore-white-color);color:var(--uicore-primary-color);transform:translateY(-2px);}
+.btn--outline{background:transparent;color:var(--uicore-white-color);border-color:var(--on-dark-rule);}
+.btn--outline:hover{border-color:var(--uicore-accent-color);color:var(--uicore-accent-color);transform:translateY(-2px);}
+.btn--solid{background:var(--uicore-primary-color);color:var(--uicore-white-color);}
+.btn--solid:hover{background:var(--uicore-secondary-color);transform:translateY(-2px);}
+
+/* --- 5.3 Header & navigation --- */
+.header{background:var(--uicore-dark-color);position:sticky;top:0;z-index:60;}
+.header__inner{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;min-height:82px;}
+.brand{display:flex;align-items:center;gap:.7rem;flex:none;}
+.brand__logo{height:48px;width:auto;flex:none;}
+.brand__text{display:flex;flex-direction:column;line-height:1.08;}
+.brand__name{font-family:var(--uicore-primary-font-family);font-weight:var(--fw-head);font-size:1.05rem;color:var(--uicore-white-color);letter-spacing:.04em;}
+.brand__sub{font-family:var(--uicore-accent-font-family);font-weight:var(--fw-body);font-size:.6875rem;color:var(--uicore-accent-color);letter-spacing:.26em;}
+.brand--stacked{display:block;}
+.brand--stacked .brand__logo{height:140px;margin-bottom:.4rem;}
+.header__inner > nav{min-width:0;flex:1 1 auto;}
+.nav__list{display:flex;align-items:center;gap:.35rem;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.nav__list::-webkit-scrollbar{display:none;}
+.nav__link{
+  display:block;font-size:.9375rem;font-weight:var(--fw-body);color:var(--on-dark-text);
+  white-space:nowrap;padding:.55rem 1rem;border-radius:var(--radius-pill);transition:var(--transition);
+}
+.nav__link:hover{color:var(--uicore-white-color);background:var(--tint-dark);}
+.header__cta{display:none;}
+
+/* --- 5.4 Hero --- */
+.hero{
+  background:var(--uicore-primary-color);
+  background-image:radial-gradient(120% 90% at 78% 12%,var(--tint-dark) 0%,transparent 62%);
+  padding-block:clamp(3.5rem,7vw,6.5rem);
+}
+.hero__grid{display:grid;gap:2.5rem;align-items:center;}
+.hero__eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-size:.875rem;font-weight:var(--fw-bold);color:var(--uicore-accent-color);
+  border:1px solid var(--rule-gold);border-radius:var(--radius-pill);
+  padding:.5rem 1.1rem;margin-bottom:1.6rem;
+}
+.hero h1{color:var(--uicore-white-color);max-width:16ch;}
+.hero p{color:var(--on-dark-text);}
+.hero__actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.25rem;}
+.hero__sectors{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.25rem;}
+.hero__sectors li{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.9375rem;color:var(--on-dark-text);
+  background:var(--tint-dark);border-radius:var(--radius-pill);padding:.5rem 1rem;
+}
+.hero__media{align-self:stretch;display:flex;}
+.hero__media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-lg);}
+
+/* --- 5.5 Stats band --- */
+.stats{display:grid;gap:1.25rem;}
+.stat{
+  background:var(--uicore-white-color);border:1px solid var(--rule-soft);border-radius:var(--radius);
+  padding:1.75rem;box-shadow:var(--shadow-card);transition:var(--transition);
+}
+.stat:hover{box-shadow:var(--shadow-lift);transform:translateY(-4px);}
+.stat__value{
+  display:block;font-family:var(--uicore-primary-font-family);font-weight:var(--fw-head);
+  font-size:clamp(2rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-.03em;
+  color:var(--uicore-primary-color);margin-bottom:.5rem;
+}
+.stat p{margin:0;}
+
+/* --- 5.6 Sector pills --- */
+.sectors{display:grid;gap:1.25rem;}
+.sector{
+  background:var(--tint-light);border-radius:var(--radius);padding:1.75rem;
+  border:1px solid transparent;transition:var(--transition);
+}
+.sector:hover{border-color:var(--rule-gold);transform:translateY(-4px);}
+.sector h3{margin-bottom:.45rem;}
+.sector p{margin:0;}
+
+/* --- 5.7 Bento grid of practices --- */
+.bento{display:grid;gap:1.25rem;}
+.bento__item{
+  display:flex;flex-direction:column;gap:.9rem;
+  background:var(--uicore-white-color);border:1px solid var(--rule-soft);border-radius:var(--radius);
+  padding:1.9rem;box-shadow:var(--shadow-card);transition:var(--transition);
+}
+.bento__item:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift);border-color:var(--rule-gold);}
+.bento__icon{
+  width:54px;height:54px;display:grid;place-items:center;border-radius:var(--radius-sm);
+  background:var(--tint-light);border:1px solid var(--rule-soft);
+}
+.bento__item h3{margin:0;}
+.bento__item p{margin:0;}
+.bento__item--feature{background:var(--tint-light);}
+
+/* --- 5.8 Capability index --- */
+.index{display:grid;gap:2.5rem;}
+.index__group{
+  background:var(--uicore-white-color);border-radius:var(--radius);
+  padding:1.9rem;box-shadow:var(--shadow-card);transition:var(--transition);
+}
+.index__group:hover{box-shadow:var(--shadow-lift);}
+.index__group h3{padding-bottom:.85rem;margin-bottom:1rem;border-bottom:2px solid var(--uicore-accent-color);}
+.index__list li{
+  display:grid;grid-template-columns:17px 1fr;gap:.7rem;align-items:start;
+  padding:.45rem 0;font-size:var(--p-size);line-height:var(--p-line);
+}
+.index__list .icon{margin-top:.45rem;}
+.index__note{margin-top:.9rem;}
+.index__note a{color:var(--uicore-secondary-color);font-weight:var(--fw-bold);}
+
+/* --- 5.9 Process steps --- */
+.approach__grid{display:grid;gap:2.5rem;align-items:start;}
+.approach__grid .section__head{margin-bottom:0;}
+.steps{display:grid;gap:1rem;}
+.step{
+  display:grid;grid-template-columns:52px 1fr;gap:1.25rem;align-items:start;
+  background:var(--tint-dark);border-radius:var(--radius);padding:1.6rem;transition:var(--transition);
+}
+.step:hover{transform:translateX(5px);}
+.step__num{
+  width:52px;height:52px;border-radius:var(--radius-sm);display:grid;place-items:center;
+  background:var(--uicore-accent-color);color:var(--uicore-dark-color);
+  font-family:var(--uicore-primary-font-family);font-weight:var(--fw-head);font-size:1.1rem;
+}
+.step h3{margin-bottom:.3rem;}
+.step p{margin:0;}
+
+/* --- 5.10 Split (why us) --- */
+.split{display:grid;gap:2.5rem;align-items:center;}
+.split__media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-lg);}
+.reasons{display:grid;gap:1rem;margin-top:2rem;}
+.reasons li{
+  display:grid;grid-template-columns:24px 1fr;gap:1rem;
+  background:var(--uicore-white-color);border:1px solid var(--rule-soft);border-radius:var(--radius-sm);
+  padding:1.35rem;transition:var(--transition);
+}
+.reasons li:hover{border-color:var(--rule-gold);transform:translateY(-3px);}
+.reasons .icon{margin-top:.15rem;}
+.reasons h3{margin-bottom:.25rem;}
+.reasons p{margin:0;}
+
+/* --- 5.11 FAQ (native <details>, zero JS) --- */
+.faq{display:grid;gap:.85rem;}
+.faq__item{
+  background:var(--uicore-white-color);border:1px solid var(--rule-soft);
+  border-radius:var(--radius-sm);transition:var(--transition);
+}
+.faq__item[open]{border-color:var(--rule-gold);box-shadow:var(--shadow-card);}
+.faq__item summary{
+  display:flex;justify-content:space-between;align-items:center;gap:1.25rem;
+  padding:1.35rem 1.6rem;cursor:pointer;list-style:none;
+  font-family:var(--uicore-primary-font-family);font-weight:var(--fw-head);
+  font-size:1.0625rem;line-height:1.4;letter-spacing:-.01em;color:var(--uicore-headline-color);
+  transition:var(--transition);
+}
+.faq__item summary::-webkit-details-marker{display:none;}
+.faq__item summary:hover{color:var(--uicore-secondary-color);}
+.faq__sign{width:20px;height:20px;flex:none;transition:var(--transition);}
+.faq__item[open] .faq__sign{transform:rotate(45deg);}
+.faq__item p{padding:0 1.6rem 1.5rem;margin:0;}
+
+/* --- 5.12 CTA band --- */
+.band{text-align:center;}
+.band p{margin-inline:auto;}
+.band .hero__actions{justify-content:center;}
+
+/* --- 5.13 Contact + form --- */
+.contact{display:grid;gap:2.5rem;align-items:start;}
+.contact__list{display:grid;gap:.85rem;}
+.contact__list li{
+  display:grid;grid-template-columns:22px 1fr;gap:.9rem;align-items:start;
+  background:var(--uicore-white-color);border-radius:var(--radius-sm);padding:1.1rem 1.25rem;
+  font-size:var(--p-size);line-height:var(--p-line);transition:var(--transition);
+}
+.contact__list li:hover{box-shadow:var(--shadow-card);}
+.contact__list a:hover{color:var(--uicore-secondary-color);}
+.form{
+  background:var(--uicore-white-color);border-radius:var(--radius);
+  padding:clamp(1.5rem,3vw,2.5rem);box-shadow:var(--shadow-lift);
+}
+.form__row{display:grid;gap:1.1rem;}
+.field{margin-bottom:1.1rem;}
+.field label{display:block;font-size:.875rem;font-weight:var(--fw-bold);color:var(--uicore-headline-color);margin-bottom:.45rem;}
+.field input,.field select,.field textarea{
+  width:100%;padding:.9rem 1.05rem;
+  font-size:var(--p-size);color:var(--uicore-headline-color);
+  background:var(--tint-light);
+  border:1px solid transparent;border-radius:var(--radius-sm);
+  transition:var(--transition);
+}
+.field textarea{min-height:120px;resize:vertical;}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--rule-soft);}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--uicore-accent-color);background:var(--uicore-white-color);outline:none;}
+.check{display:flex;align-items:flex-start;gap:.65rem;font-size:.875rem;line-height:1.6;margin-bottom:1.35rem;}
+.check input{width:auto;margin-top:.25rem;accent-color:var(--uicore-primary-color);}
+.form .btn{width:100%;}
+
+/* --- 5.14 Footer --- */
+.footer{background:var(--uicore-dark-color);padding-block:clamp(3rem,6vw,4.5rem) 1.75rem;}
+.footer__grid{display:grid;gap:2.25rem;}
+.footer p,.footer a,.footer li{color:var(--on-dark-text);font-size:var(--p-size);line-height:var(--p-line);}
+.footer h3{color:var(--uicore-white-color);font-size:1rem;margin-bottom:.9rem;}
+.footer a{transition:var(--transition);}
+.footer a:hover{color:var(--uicore-accent-color);}
+.footer li{margin-bottom:.45rem;}
+.footer__bottom{
+  margin-top:2.5rem;padding-top:1.35rem;border-top:1px solid var(--on-dark-rule);
+  display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;justify-content:space-between;
+}
+.footer__bottom p{font-size:.875rem;margin:0;}
+
+/* ==========================================================================
+   6. RESPONSIVENESS — TABLET (>=768px)
+   ========================================================================== */
+@media (min-width:768px){
+  :root{--gutter:2rem;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .sectors{grid-template-columns:repeat(3,1fr);}
+  .bento{grid-template-columns:repeat(2,1fr);}
+  .index{grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+  .split{grid-template-columns:1fr 1fr;gap:3rem;}
+  .contact{grid-template-columns:1fr 1fr;gap:3rem;}
+  .form__row{grid-template-columns:1fr 1fr;gap:0 1.1rem;}
+  .footer__grid{grid-template-columns:1.6fr 1fr 1fr;}
+}
+
+/* ==========================================================================
+   7. RESPONSIVENESS — DESKTOP (>=1024px)
+   ========================================================================== */
+@media (min-width:1024px){
+  .header__cta{display:inline-flex;}
+  .hero__grid{grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:stretch;}
+  .stats{grid-template-columns:repeat(4,1fr);}
+  .bento{grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .bento__item--wide{grid-column:span 2;}
+  .bento__item--full{grid-column:span 3;flex-direction:row;align-items:center;gap:1.75rem;}
+  .bento__item--full .bento__text{display:grid;gap:.5rem;}
+  .index{grid-template-columns:repeat(3,1fr);}
+  .approach__grid{grid-template-columns:.85fr 1.15fr;gap:4rem;}
+  .split{grid-template-columns:.95fr 1.05fr;gap:4.5rem;}
+  .contact{grid-template-columns:.85fr 1.15fr;gap:4rem;}
+  .footer__grid{grid-template-columns:1.7fr 1fr 1fr 1.1fr;}
+}
+
+/* ==========================================================================
+   8. INNER PAGE COMPONENTS
+   ========================================================================== */
+
+/* --- 8.1 Compact page hero --- */
+.page-hero{
+  background:var(--uicore-primary-color);
+  background-image:radial-gradient(120% 100% at 82% 10%,var(--tint-dark) 0%,transparent 60%);
+  padding-block:clamp(3rem,5.5vw,4.75rem);
+}
+.page-hero h1{color:var(--uicore-white-color);max-width:18ch;margin-bottom:.45em;}
+.page-hero p{color:var(--on-dark-text);max-width:58ch;}
+.page-hero__icon{
+  width:72px;height:72px;display:grid;place-items:center;
+  border-radius:var(--radius);background:var(--tint-dark);border:1px solid var(--rule-gold);
+  margin-bottom:1.5rem;
+}
+.page-hero .hero__actions{margin-top:2rem;}
+
+/* --- 8.2 Breadcrumb --- */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1.5rem;font-size:.875rem;}
+.crumbs li{color:var(--on-dark-text);}
+.crumbs a{color:var(--uicore-accent-color);}
+.crumbs a:hover{color:var(--uicore-white-color);}
+.crumbs span{color:var(--on-dark-rule);}
+
+/* --- 8.3 Deliverables list --- */
+.deliver{display:grid;gap:.75rem;}
+.deliver li{
+  display:grid;grid-template-columns:20px 1fr;gap:.9rem;align-items:start;
+  background:var(--uicore-white-color);border:1px solid var(--rule-soft);border-radius:var(--radius-sm);
+  padding:1.1rem 1.25rem;font-size:var(--p-size);line-height:var(--p-line);transition:var(--transition);
+}
+.deliver li:hover{border-color:var(--rule-gold);transform:translateY(-3px);box-shadow:var(--shadow-card);}
+.deliver .icon{margin-top:.3rem;}
+
+/* --- 8.4 Related service cards --- */
+.related{display:grid;gap:1rem;}
+.related__card{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:var(--uicore-white-color);border:1px solid var(--rule-soft);border-radius:var(--radius-sm);
+  padding:1.2rem 1.4rem;transition:var(--transition);
+}
+.related__card:hover{border-color:var(--rule-gold);transform:translateX(5px);box-shadow:var(--shadow-card);}
+.related__card h3{margin:0;font-size:1.0625rem;}
+.related__card .icon{flex:none;}
+
+/* --- 8.5 Header rows: below 1024px the nav drops to its own full-width row,
+       so tabs wrap cleanly instead of running under the logo --- */
+.header__inner{flex-wrap:wrap;padding-block:.65rem;min-height:0;}
+.header__inner > nav{flex:1 0 100%;order:3;margin-top:.55rem;padding-top:.5rem;border-top:1px solid var(--on-dark-rule);}
+.nav__list{flex-wrap:wrap;justify-content:center;overflow:visible;gap:.25rem;}
+
+/* --- 8.6 Active navigation state --- */
+.nav__link--active{color:var(--uicore-white-color);background:var(--tint-dark);}
+
+/* --- 8.7 Service card grid (services hub) --- */
+.cards{display:grid;gap:1.25rem;}
+.card{
+  display:flex;flex-direction:column;gap:.85rem;
+  background:var(--uicore-white-color);border:1px solid var(--rule-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow-card);overflow:hidden;transition:var(--transition);
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift);border-color:var(--rule-gold);}
+.card__media{aspect-ratio:16/10;overflow:hidden;background:var(--tint-light);}
+.card__media img{width:100%;height:100%;object-fit:cover;transition:var(--transition);}
+.card:hover .card__media img{transform:scale(1.04);}
+.card__body{display:flex;flex-direction:column;gap:.6rem;padding:0 1.6rem 1.7rem;}
+.card h3{margin:0;}
+.card p{margin:0;}
+.card__link{
+  display:inline-flex;align-items:center;gap:.45rem;margin-top:auto;padding-top:.3rem;
+  font-family:var(--uicore-accent-font-family);font-weight:var(--fw-bold);font-size:.875rem;
+  color:var(--uicore-secondary-color);transition:var(--transition);
+}
+.card:hover .card__link{gap:.75rem;}
+
+/* --- 8.8 Contained media (diagrams, not photographs) --- */
+.media--contain img{
+  object-fit:contain;background:var(--uicore-white-color);
+  padding:clamp(1rem,2.4vw,1.75rem);
+}
+
+/* --- 8.9 Service overview split --- */
+.overview{display:grid;gap:2.5rem;align-items:center;}
+.overview__media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius-lg);}
+
+/* ==========================================================================
+   9. INNER PAGE RESPONSIVENESS
+   ========================================================================== */
+@media (min-width:768px){
+  .deliver{grid-template-columns:repeat(2,1fr);}
+  .related{grid-template-columns:repeat(2,1fr);}
+  .cards{grid-template-columns:repeat(2,1fr);}
+  .overview{grid-template-columns:1fr 1fr;gap:3rem;}
+}
+@media (min-width:1024px){
+  .header__inner{flex-wrap:nowrap;padding-block:0;min-height:82px;}
+  .header__inner > nav{flex:1 1 auto;order:0;margin-top:0;padding-top:0;border-top:none;}
+  .nav__list{flex-wrap:nowrap;}
+  .related{grid-template-columns:repeat(3,1fr);}
+  .cards{grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+  .overview{grid-template-columns:1.05fr .95fr;gap:4rem;}
+}
+
+
+/* ==========================================================================
+   10. CRAFT PASS — refinement overrides
+   ========================================================================== */
+
+/* --- 10.1 Browser surfaces: the parts we did not draw still carry the design --- */
+::selection{background:var(--uicore-accent-color);color:var(--uicore-dark-color);}
+html{scrollbar-color:color-mix(in srgb,var(--uicore-primary-color) 35%,transparent) transparent;}
+::-webkit-scrollbar{width:11px;height:11px;}
+::-webkit-scrollbar-track{background:var(--uicore-light-color);}
+::-webkit-scrollbar-thumb{
+  background:color-mix(in srgb,var(--uicore-primary-color) 32%,transparent);
+  border-radius:99px;border:3px solid var(--uicore-light-color);
+}
+::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--uicore-primary-color) 55%,transparent);}
+input,textarea,select{caret-color:var(--uicore-accent-color);}
+a{text-underline-offset:.22em;text-decoration-thickness:1px;}
+:focus-visible{outline:2px solid var(--uicore-accent-color);outline-offset:3px;border-radius:3px;}
+.contact__list a,.footer a[href^="tel"],.footer a[href^="mailto"]{font-variant-numeric:tabular-nums;}
+
+/* --- 10.2 Type: tighter display, clearer steps --- */
+h1{font-size:clamp(2.5rem,5vw,4.25rem);line-height:1.04;letter-spacing:-.035em;}
+h2{font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.1;letter-spacing:-.028em;}
+h3{letter-spacing:-.016em;}
+.p--lead{letter-spacing:-.008em;color:var(--uicore-body-color);}
+.section--dark .p--lead,.section--brand .p--lead,.hero .p--lead,.page-hero .p--lead{color:var(--on-dark-text);}
+p{max-width:68ch;}
+
+/* --- 10.3 Depth: offset + blur, never a flat halo --- */
+:root{
+  --shadow-card:0 1px 2px color-mix(in srgb,var(--uicore-headline-color) 6%,transparent),
+                0 8px 20px -12px color-mix(in srgb,var(--uicore-headline-color) 22%,transparent);
+  --shadow-lift:0 2px 4px color-mix(in srgb,var(--uicore-headline-color) 7%,transparent),
+                0 24px 48px -20px color-mix(in srgb,var(--uicore-headline-color) 30%,transparent);
+  --section-y:clamp(5rem,9vw,8.5rem);
+}
+
+/* --- 10.4 Hero: larger frame, quieter chrome --- */
+.hero{padding-block:clamp(4rem,8vw,7.5rem);}
+.hero__sectors li{background:transparent;border:1px solid var(--on-dark-rule);}
+.hero__sectors li:hover{border-color:var(--rule-gold);}
+.hero__media img{box-shadow:0 30px 70px -30px color-mix(in srgb,var(--uicore-dark-color) 85%,transparent);}
+
+/* --- 10.5 Cards and lists --- */
+.card{border-radius:var(--radius-lg);}
+.card__media{aspect-ratio:16/11;}
+.card h3{font-size:1.25rem;}
+.sector{border-radius:var(--radius-lg);padding:2rem;}
+.index__group{border-radius:var(--radius-lg);padding:2rem 1.9rem;}
+.index__group h3{border-bottom-width:1px;border-bottom-color:var(--rule-gold);}
+.deliver li{border-radius:var(--radius-sm);}
+.reasons li{border-radius:var(--radius-sm);padding:1.5rem;}
+.related__card{border-radius:var(--radius-sm);padding:1.35rem 1.5rem;}
+.step{border-radius:var(--radius-sm);}
+
+/* --- 10.6 Buttons --- */
+.btn{padding:1.1rem 2rem;letter-spacing:-.01em;}
+.btn--accent{box-shadow:0 2px 4px color-mix(in srgb,var(--uicore-dark-color) 25%,transparent),
+                        0 14px 28px -14px color-mix(in srgb,var(--uicore-dark-color) 60%,transparent);}
+.btn--solid{box-shadow:var(--shadow-card);}
+
+/* --- 10.7 Header --- */
+.header{transition:box-shadow .2s ease;}
+.header[data-scrolled="true"]{box-shadow:0 1px 0 var(--rule-gold),0 18px 36px -24px color-mix(in srgb,var(--uicore-dark-color) 90%,transparent);}
+
+/* --- 10.8 Embedded enquiry form --- */
+.gform{
+  background:var(--uicore-white-color);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-lift);overflow:hidden;
+}
+.gform iframe{display:block;width:100%;height:1180px;border:0;}
+.gform__fallback{padding:1.1rem 1.5rem;border-top:1px solid var(--rule-soft);font-size:.9375rem;}
+.gform__fallback a{color:var(--uicore-secondary-color);font-weight:var(--fw-bold);text-decoration:underline;}
+@media (min-width:768px){.gform iframe{height:1080px;}}
+
+
+/* --- 10.9 No mid-word breaks in display type --- */
+h1,h2,h3{hyphens:manual;overflow-wrap:normal;word-break:normal;text-wrap:balance;}
+.hero h1{max-width:19ch;}
+.page-hero h1{max-width:20ch;}
+
+/* --- 10.10 Breadcrumb is an <ol>; the global reset only covered <ul> --- */
+ol{margin:0;padding:0;list-style:none;}
+.crumbs li::marker{content:none;}
+
+/* --- 10.11 Long single words ("Pharmacovigilance") must fit a 390px screen --- */
+h1{font-size:clamp(2.05rem,5vw,4.25rem);}
+</style>
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="icon" href="icon-512.png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0E3A5F">
+<!-- REPLACE: swap YOUR-DOMAIN.com for the real domain once it is live -->
+<meta property="og:site_name" content="Regify Aura Advisory">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Regify Aura Advisory | Regulatory Compliance Partner">
+<meta property="og:description" content="Regify Aura Advisory provides regulatory advisory, solutions and services across pharmaceuticals, medical devices and consumer health, with 20+ years of sector experience.">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/about.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/about.html">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ======================== SECTION 1: HEADER ========================== -->
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="index.html" aria-label="Regify Aura Advisory — home">
+      <!-- Logo inlined as a transparent PNG so each page previews standalone.
+           On import, upload regify-logo-mark.png and point src at the media library. -->
+      <img class="brand__logo" src="regify-logo-mark.png" alt="Regify Aura Advisory monogram" width="220" height="119">
+      <span class="brand__text">
+        <span class="brand__name">REGIFY AURA</span>
+        <span class="brand__sub">Advisory</span>
+      </span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link nav__link--active" href="about.html" aria-current="page">About</a></li>
+        <li><a class="nav__link" href="services.html">Services</a></li>
+        <li><a class="nav__link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+        <a class="btn btn--accent header__cta" href="tel:+919000255763">Talk to our team</a>
+  </div>
+</header>
+<!-- ======================= /SECTION 1: HEADER ========================== -->
+
+<main id="main">
+
+<!-- ========================= SECTION 2: PAGE HERO ====================== -->
+<section class="page-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="index.html">Home</a></li>
+        <li><span>/</span></li>
+        <li>About</li>
+      </ol>
+    </nav>
+    <h1>From strategy to submission, <strong>your trusted compliance partner</strong></h1>
+    <p class="p--lead">At Regify Aura we provide regulatory advisory, solutions and services, delivering end-to-end compliance for the pharmaceutical, medical device and consumer health sectors.</p>
+  </div>
+</section>
+<!-- ======================== /SECTION 2: PAGE HERO ====================== -->
+
+<!-- ========================= SECTION 3: WHO WE ARE ===================== -->
+<section class="section section--white" aria-labelledby="who-title">
+  <div class="container overview">
+    <div>
+      <h2 id="who-title">Expertise and technology, <strong>working together</strong></h2>
+      <p class="p--lead">We combine deep industry expertise with innovative technology to help you navigate complex global regulations, accelerate product success and ensure patient safety.</p>
+      <p>Our expert team has more than 20 years of experience across pharmaceuticals and medical devices. They know the pathway for meeting regulatory compliance and securing product registration for commercialisation in Indian and international markets.</p>
+    </div>
+    <div class="overview__media">
+      <img src="images/about.jpg" alt="Four pairs of hands assembling interlocking gears, representing expertise and technology working together" loading="lazy">
+    </div>
+  </div>
+</section>
+<!-- ======================== /SECTION 3: WHO WE ARE ===================== -->
+
+<!-- ========================= SECTION 4: SECTORS ======================== -->
+<section class="section section--light" aria-labelledby="sectors-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="sectors-title">The sectors <strong>we serve</strong></h2>
+      <p>Each one carries its own submission routes, documentation standards and inspection expectations.</p>
+    </div>
+    <ul class="sectors">
+      <li class="sector">
+        <h3>Pharmaceuticals</h3>
+        <p>Small molecules, biologics, peptides and generics, supported from development through post-approval maintenance.</p>
+      </li>
+      <li class="sector">
+        <h3>Medical devices</h3>
+        <p>Classification, technical documentation and clinical evaluation for all device classes, including IVD.</p>
+      </li>
+      <li class="sector">
+        <h3>Consumer health</h3>
+        <p>Labelling, artwork and regulatory support for nutraceuticals, cosmetics and consumer healthcare portfolios.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<!-- ======================== /SECTION 4: SECTORS ======================== -->
+
+<!-- ========================= SECTION 5: HOW WE WORK ==================== -->
+<section class="section section--white" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="how-title">How we <strong>work with you</strong></h2>
+    </div>
+    <ul class="reasons" style="margin-top:0;">
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+        <div>
+          <h3>An extension of your team</h3>
+          <p>From early development strategy through dossier authoring, approval and the lifecycle management that follows.</p>
+        </div>
+      </li>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <div>
+          <h3>Indian and international markets</h3>
+          <p>We map the submission route for every target market before a single document is drafted.</p>
+        </div>
+      </li>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+        <div>
+          <h3>Scoped to your programme</h3>
+          <p>Whether you need one specialist workstream or a fully managed regulatory function, the engagement is owned end to end.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+<!-- ======================== /SECTION 5: HOW WE WORK ==================== -->
+
+<!-- ========================= SECTION: CTA BAND ========================= -->
+<section class="section section--brand band" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 id="cta-title">Accelerate your product journey, <strong>from planning to registration</strong></h2>
+    <p class="p--lead">Tell us the product, the markets and the deadline. We will come back with the regulatory pathway and a scope you can act on.</p>
+    <div class="hero__actions">
+      <a class="btn btn--accent" href="contact.html">Contact us today</a>
+            <a class="btn btn--outline" href="tel:+919000255763">+91 90002 55763</a>
+    </div>
+  </div>
+</section>
+<!-- ======================== /SECTION: CTA BAND ======================== -->
+
+</main>
+
+<!-- ======================== FINAL SECTION: FOOTER ====================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+
+      <div>
+        <a class="brand brand--stacked" href="index.html" aria-label="Regify Aura Advisory — home">
+          <img class="brand__logo" src="regify-logo-mark.png" alt="Regify Aura Advisory logo" width="220" height="119">
+          <span class="brand__text">
+            <span class="brand__name">REGIFY AURA</span>
+            <span class="brand__sub">Advisory</span>
+          </span>
+        </a>
+        <p style="margin-top:1.1rem;">Regulatory advisory, solutions and services for the pharmaceutical, medical device and consumer health sectors. From strategy to submission, your trusted compliance partner.</p>
+      </div>
+
+      <div>
+        <h3>Services</h3>
+        <ul>
+          <li><a href="regulatory-submission.html">Regulatory submission</a></li>
+          <li><a href="pharmacovigilance-services.html">Pharmacovigilance services</a></li>
+          <li><a href="regulatory-strategy.html">Regulatory strategy</a></li>
+          <li><a href="medical-writing.html">Medical writing services</a></li>
+          <li><a href="documentation-services.html">Documentation services</a></li>
+          <li><a href="medical-device-registration.html">Medical device registration</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>More services</h3>
+        <ul>
+          <li><a href="pharmaceutical-development.html">Pharmaceutical development</a></li>
+          <li><a href="pharmaceutical-audit.html">Pharmaceutical audit services</a></li>
+          <li><a href="labelling-artwork.html">Labelling / artwork services</a></li>
+          <li><a href="nitrosamines-services.html">Nitrosamines services</a></li>
+          <li><a href="peptide-protein-services.html">Peptide / protein drug services</a></li>
+          <li><a href="facility-services.html">Facility approvals &amp; services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Get in touch</h3>
+        <!-- REPLACE: business contact details -->
+        <ul>
+          <li><a href="tel:+919000255763">+91 90002 55763</a></li>
+          <li><a href="mailto:regifyauraadvisory@gmail.com">regifyauraadvisory@gmail.com</a></li>
+          <li>000 Street Name, Suite 000<br>City, State 00000</li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; 2026 Regify Aura Advisory. All rights reserved.</p>
+      <p><a href="#">Privacy policy</a>&nbsp;&nbsp;<a href="#">Terms of use</a></p>
+    </div>
+  </div>
+</footer>
+<!-- ======================= /FINAL SECTION: FOOTER ====================== -->
+
+
+<!-- ====================== MOTION — GSAP + ScrollTrigger ================
+     One orchestrated grammar: a hero entrance, a slow parallax on the hero
+     image, and a single batched reveal for everything below the fold.
+     All animations run `from` an already-visible default, so the page is
+     complete with JavaScript disabled, and the whole layer is skipped
+     under prefers-reduced-motion.
+     ==================================================================== -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script defer>
+window.addEventListener('load', function () {
+  var header = document.querySelector('.header');
+  if (header) {
+    var mark = function () {
+      header.setAttribute('data-scrolled', window.scrollY > 8 ? 'true' : 'false');
+    };
+    mark();
+    window.addEventListener('scroll', mark, { passive: true });
+  }
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
+    var ease = 'expo.out';
+
+    var hero = document.querySelector('.hero, .page-hero');
+    if (hero) {
+      var lead = hero.querySelectorAll('.crumbs, .page-hero__icon, h1, .p--lead, .hero__actions, .hero__sectors');
+      gsap.fromTo(lead, { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.1, ease: ease, stagger: 0.07, clearProps: 'transform' });
+    }
+
+    var media = document.querySelector('.hero__media');
+    if (media) {
+      gsap.fromTo(media, { y: 44, opacity: 0, scale: 0.98 },
+        { y: 0, opacity: 1, scale: 1, duration: 1.3, ease: ease, delay: 0.12 });
+      var shot = media.querySelector('img');
+      if (shot) {
+        gsap.to(shot, {
+          yPercent: -5, ease: 'none',
+          scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: true }
+        });
+      }
+    }
+
+    ScrollTrigger.batch(
+      '.section__head, .card, .sector, .index__group, .deliver li, .reasons li,' +
+      '.step, .related__card, .gform, .contact__list li, .overview__media, .band .hero__actions',
+      {
+        interval: 0.08, batchMax: 6, once: true, start: 'top 88%',
+        onEnter: function (batch) {
+          gsap.fromTo(batch,
+            { y: 28, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: ease, stagger: 0.07, clearProps: 'transform' });
+        }
+      }
+    );
+  });
+});
+</script>
+
+</body>
+</html>

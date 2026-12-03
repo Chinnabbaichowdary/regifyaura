@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- REPLACE YOUR-DOMAIN.com with the real domain before submitting to Google -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN.com/about.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/contact.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/documentation-services.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/facility-services.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/labelling-artwork.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/medical-device-registration.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/medical-writing.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/nitrosamines-services.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/peptide-protein-services.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/pharmaceutical-audit.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/pharmaceutical-development.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/pharmacovigilance-services.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/regulatory-strategy.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/regulatory-submission.html</loc><lastmod>2026-11-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN.com/services.html</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+</urlset>
